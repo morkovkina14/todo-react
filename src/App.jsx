@@ -1,19 +1,15 @@
-function App({ name, age, isMan, arr, obj, func1 }) {
+import { useState } from "react";
+
+function App() {
+  const [count, setCount] = useState(1);
+
   return (
     <div>
-      <h2>Компонент 1</h2>
-      <p> Name: {name} </p>
-      <p> Age: {age}</p>
-      <p>Gender: {isMan ? "Male" : "Female"}</p>
-
-      <ul>
-        {arr.map((item, index) => (
-          <li key={index}>{item}</li>
-        ))}
-      </ul>
-
-      <p>Object:{obj.value}</p>
-      <p>{func1()}</p>
+      <h2> state: {count}</h2>
+      <button onClick={() => setCount((prevCount) => prevCount + 1)}>
+        click1
+      </button>
+      <button onClick={() => setCount(0)}>click2</button>
     </div>
   );
 }
