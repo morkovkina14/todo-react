@@ -1,27 +1,22 @@
 import { useState } from "react";
-import ChildComponent from "./ChildComponent";
-import SiblingComponent from "./SiblingComponent";
+
 
 function ParentComponent() {
-  const [counter, setCount] = useState(0);
+  const [user, setUser] = useState({
+    name:"Иван",
+    age: 25,
+    isActive:"да",
+  });
 
   return (
     <div>
-      <p>state: {counter}</p>
-      <button onClick={() => setCount((counter) => counter + 1)}>
-        Увеличить
-      </button>
-      <button onClick={() => setCount(0)}>Сбросить</button>
-      <button onClick={() => setCount(Math.round(Math.random() * 9) + 1)}>
-        Случайное значение
-      </button>
-      <button
-        onClick={() => setCount((counter) => (counter > 0 ? counter - 1 : 0))}
-      >
-        Уменьшить
-      </button>
-      <ChildComponent name="Ola" childCounter={counter} />
-      <SiblingComponent />
+      <h2>Профиль пользователя</h2>
+      <p>Имя: {user.name}</p>
+      <p>Возраст: {user.age}</p>
+      <p>Активен: {user.isActive}</p>
+      <button onClick={()=>setUser((user)=>({...user, name:user.name==="Иван"? "Оля": "Иван"}))}>Сменить имя</button>
+      <button onClick={()=>setUser((user)=>({...user, age:user.age+1}))}>Увеличить возраст</button>
+      <button onClick={()=>setUser((user)=>({...user, isActive:user.isActive==="да"? "нет": "да"}))}>Переключить активность</button>
     </div>
   );
 }
